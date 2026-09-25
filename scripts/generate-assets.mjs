@@ -8,26 +8,28 @@
  * The icon artwork below is copied from public/favicon.svg (the canonical
  * source). Keep the two in sync when the logo changes.
  */
-import { mkdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import { mkdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
-const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
+const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
 
 // Brand palette — must match favicon.svg and the PWA manifest theme colour.
-const GRAD_FROM = '#3B82F6';
-const GRAD_TO = '#8B5CF6';
-const DARK_BG = '#0f172a';
-const MUTED = '#94a3b8';
-const FAINT = '#64748b';
+const GRAD_FROM = "#3B82F6";
+const GRAD_TO = "#8B5CF6";
+const DARK_BG = "#0f172a";
+const MUTED = "#94a3b8";
+const FAINT = "#64748b";
 
 /**
  * Maskable icons get cropped to a circle/square by launchers, so the important
  * content must sit inside the central ~80% safe zone: the logo tile is scaled
  * to 72% and centred on a full-bleed gradient.
  */
-const maskable = (size) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">
+const maskable = (
+  size,
+) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="${GRAD_FROM}" />
@@ -45,7 +47,8 @@ const maskable = (size) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 </svg>`;
 
 /** 1200×630 social-share card: dark backdrop, logo, wordmark, tagline, URL. */
-const ogImage = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+const ogImage =
+  () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="${GRAD_FROM}" />
@@ -100,14 +103,29 @@ const png = async (svg, size, file) =>
 await mkdir(PUBLIC, { recursive: true });
 
 // Direct rasterizations of the canonical favicon.svg.
-const favicon = await readFile(out('favicon.svg'));
-await sharp(favicon, { density: 72 * 32 / 64 }).resize(32, 32).png().toFile(out('favicon-32.png'));
-await sharp(favicon, { density: 72 * 192 / 64 }).resize(192, 192).png().toFile(out('favicon-192.png'));
-await sharp(favicon, { density: 72 * 192 / 64 }).resize(192, 192).png().toFile(out('icon-192.png'));
-await sharp(favicon, { density: 72 * 512 / 64 }).resize(512, 512).png().toFile(out('icon-512.png'));
-await sharp(favicon, { density: 72 * 180 / 64 }).resize(180, 180).png().toFile(out('apple-touch-icon.png'));
+const favicon = await readFile(out("favicon.svg"));
+await sharp(favicon, { density: (72 * 32) / 64 })
+  .resize(32, 32)
+  .png()
+  .toFile(out("favicon-32.png"));
+await sharp(favicon, { density: (72 * 192) / 64 })
+  .resize(192, 192)
+  .png()
+  .toFile(out("favicon-192.png"));
+await sharp(favicon, { density: (72 * 192) / 64 })
+  .resize(192, 192)
+  .png()
+  .toFile(out("icon-192.png"));
+await sharp(favicon, { density: (72 * 512) / 64 })
+  .resize(512, 512)
+  .png()
+  .toFile(out("icon-512.png"));
+await sharp(favicon, { density: (72 * 180) / 64 })
+  .resize(180, 180)
+  .png()
+  .toFile(out("apple-touch-icon.png"));
 
-await png(maskable(512), 512, 'icon-512-maskable.png');
-await sharp(Buffer.from(ogImage())).png().toFile(out('og-image.png'));
+await png(maskable(512), 512, "icon-512-maskable.png");
+await sharp(Buffer.from(ogImage())).png().toFile(out("og-image.png"));
 
-console.log('Generated favicons, PWA icons and og-image.png in public/');
+console.log("Generated favicons, PWA icons and og-image.png in public/");
