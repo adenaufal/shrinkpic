@@ -85,7 +85,7 @@ Requires Node 22+ (the test suite's jsdom dependency requires it; `package.json`
 declares this via `engines`).
 
 ```bash
-git clone https://github.com/adenaufal/shrinkpic.git
+git clone https://gitlab.com/adenaufal/shrinkpic.git
 cd shrinkpic
 npm install
 
@@ -119,7 +119,8 @@ level. Deploy with `npm run deploy` (build, then `wrangler deploy`).
 
 Issues and pull requests are welcome. Please run `npm run typecheck`,
 `npm run lint`, `npm test` and `npm run build` before opening a PR — the same
-four steps CI runs on every push (see `.github/workflows/ci.yml`).
+four steps as `.github/workflows/ci.yml`, a GitHub Actions workflow that does
+not run on GitLab.
 
 Longer-form planning documents live in [`docs/`](docs/), starting with the
 [UI/UX improvement plan](docs/UI_UX_IMPROVEMENT_PLAN.md) that drove the last
