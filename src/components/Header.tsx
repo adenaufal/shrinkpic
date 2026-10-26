@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Github, History, Keyboard, Moon, Sun } from 'lucide-react';
+import { Gitlab, History, Keyboard, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { Logo } from './art/Logo';
 
@@ -11,7 +11,7 @@ interface HeaderProps {
   busy?: boolean;
 }
 
-const REPO_URL = 'https://github.com/adenaufal/shrinkpic';
+const REPO_URL = 'https://gitlab.com/adenaufal/shrinkpic';
 
 /**
  * One brand bar for every breakpoint — the previous version shipped a separate
@@ -106,10 +106,10 @@ export const Header: React.FC<HeaderProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost btn-icon"
-            aria-label="View the source on GitHub"
-            title="View the source on GitHub"
+            aria-label="View the source on GitLab"
+            title="View the source on GitLab"
           >
-            <Github className="h-5 w-5" aria-hidden="true" />
+            <Gitlab className="h-5 w-5" aria-hidden="true" />
           </a>
         </nav>
       </div>

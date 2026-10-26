@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Github } from 'lucide-react';
+import { Gitlab } from 'lucide-react';
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
-const REPO_URL = 'https://github.com/adenaufal/shrinkpic';
+const REPO_URL = 'https://gitlab.com/adenaufal/shrinkpic';
 
 const linkClass =
   'rounded text-gray-500 underline-offset-2 transition-colors hover:text-brand-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-gray-400 dark:hover:text-brand-400';
@@ -43,8 +43,8 @@ export const SiteFooter: React.FC = () => {
               rel="noopener noreferrer"
               className={`${linkClass} inline-flex items-center gap-1.5`}
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              GitHub
+              <Gitlab className="h-4 w-4" aria-hidden="true" />
+              GitLab
             </a>
           </nav>
         </div>
@@ -92,7 +92,7 @@ export const SiteFooter: React.FC = () => {
               rel="noopener noreferrer"
               className="text-brand-600 underline underline-offset-2 dark:text-brand-400"
             >
-              github.com/adenaufal/shrinkpic
+              gitlab.com/adenaufal/shrinkpic
             </a>
             .
           </p>
@@ -125,7 +125,7 @@ export const SiteFooter: React.FC = () => {
           <p className={bodyClass}>
             Built with React, TypeScript, Vite and Tailwind CSS by{' '}
             <a
-              href="https://github.com/adenaufal"
+              href="https://gitlab.com/adenaufal"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brand-600 underline underline-offset-2 dark:text-brand-400"
@@ -139,7 +139,7 @@ export const SiteFooter: React.FC = () => {
               rel="noopener noreferrer"
               className="text-brand-600 underline underline-offset-2 dark:text-brand-400"
             >
-              GitHub
+              GitLab
             </a>
             .
           </p>

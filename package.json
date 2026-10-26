@@ -8,10 +8,10 @@
   "homepage": "https://shrinkpic.adenaufal.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adenaufal/shrinkpic.git"
+    "url": "git+https://gitlab.com/adenaufal/shrinkpic.git"
   },
   "bugs": {
-    "url": "https://github.com/adenaufal/shrinkpic/issues"
+    "url": "https://gitlab.com/adenaufal/shrinkpic/-/issues"
   },
   "keywords": [
     "image-compression",
